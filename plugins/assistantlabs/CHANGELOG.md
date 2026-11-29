@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.25.6 — 2026-11-30
+
+- **A fuller listing.** Documentation, support and terms links, more search
+  keywords, and the icon on a transparent background.
+
 ## 0.25.5 — 2026-11-29
 
 - **Outgoing webhooks and custom integrations are added in the app.** Claude

@@ -29,13 +29,10 @@ website chat, your store, your CRM, your task board.
 
 ## Install
 
-Add **AssistantLabs** from the Claude plugin directory (claude.ai, Cowork or
-Claude Code), or from the command line:
-
-```
-claude plugin marketplace add Assistant-Labs/claude-plugin
-claude plugin install assistantlabs@assistantlabs
-```
+Add **AssistantLabs** from the Claude plugin directory: in claude.ai or Cowork,
+open **Plugins** and search for AssistantLabs; in Claude Code, its plugin
+directory lists it too. Claude Code's own guide covers adding a plugin from a
+marketplace: https://code.claude.com/docs/en/plugins/install
 
 Then, in the folder you want to run your business from:
 
@@ -193,15 +190,14 @@ Built by [AssistantLabs](https://assistantlabs.io).
 
 Versions are semver and live in **two** files that must agree — the plugin's own
 `.claude-plugin/plugin.json` and the marketplace entry in the repo-root
-`.claude-plugin/marketplace.json`. `claude plugin tag` refuses to tag when they
+`.claude-plugin/marketplace.json`. Claude Code's tagging refuses to tag when they
 disagree, which is the point of it.
 
 1. Bump `version` in both manifests.
 2. Add the entry to `CHANGELOG.md`, dated, leading with what changed for the
    owner rather than what changed in the files.
-3. `node --test tests/`
-4. `claude plugin validate .`
-5. Publish, then `claude plugin tag` to cut `assistantlabs--v<version>`.
+3. Run the tests in `tests/` and Claude Code's plugin validator.
+4. Publish, then tag the release as `assistantlabs--v<version>`.
 
 **No hooks, scripts or variable MCP addresses.** The Anthropic Directory refuses
 all three from an organisation it has not verified, and keeps the old version

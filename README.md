@@ -29,13 +29,10 @@ website chat, your store, your CRM, your task board.
 
 ## Install
 
-Add **AssistantLabs** from the Claude plugin directory (claude.ai, Cowork or
-Claude Code), or from the command line:
-
-```
-claude plugin marketplace add Assistant-Labs/claude-plugin
-claude plugin install assistantlabs@assistantlabs
-```
+Add **AssistantLabs** from the Claude plugin directory: in claude.ai or Cowork,
+open **Plugins** and search for AssistantLabs; in Claude Code, its plugin
+directory lists it too. Claude Code's own guide covers adding a plugin from a
+marketplace: https://code.claude.com/docs/en/plugins/install
 
 Then, in the folder you want to run your business from:
 
