@@ -185,26 +185,3 @@ tomorrow, and `/al` resumes rather than starting over — setup lives in your
 workspace, so the app shows the same progress.
 
 Built by [AssistantLabs](https://assistantlabs.io).
-
----
-
-## Releasing
-
-Versions are semver and live in **two** files that must agree — the plugin's own
-`.claude-plugin/plugin.json` and the marketplace entry in the repo-root
-`.claude-plugin/marketplace.json`. Claude Code's tagging refuses to tag when they
-disagree, which is the point of it.
-
-1. Bump `version` in both manifests.
-2. Add the entry to `CHANGELOG.md`, dated, leading with what changed for the
-   owner rather than what changed in the files.
-3. Run the tests in `tests/` and Claude Code's plugin validator.
-4. Publish, then tag the release as `assistantlabs--v<version>`.
-
-**No hooks, scripts or variable MCP addresses.** The Anthropic Directory refuses
-all three from an organisation it has not verified, and keeps the old version
-live. `tests/directory.test.cjs` checks for them.
-
-**Renaming or removing a command is breaking** — it is the owner's muscle
-memory, not an internal symbol. Say so in the changelog and bump the minor at
-minimum.
