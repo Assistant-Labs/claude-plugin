@@ -46,6 +46,11 @@ the next report; that is 🟡.
 is a different question. An account whose connection has expired is skipped
 when publishing until somebody reconnects it in the app.
 
+**A photo or video on their phone?** Make the link at once with
+`create_upload_link` and hand it over in the same reply — the link is the
+answer to "how do I send it to you?", not one option among several. When they
+say it's done, `check_upload_link` reads what arrived.
+
 ## The four moments that stop
 
 | Moment | Tool | Why it stops |
@@ -369,8 +374,8 @@ the same business. One step per message, and wait.
    Google Fonts at most (Hebrew: Heebo, Rubik, Assistant, Frank Ruhl Libre;
    Arabic: Cairo, Tajawal, Noto Kufi Arabic); voice as three traits, a "we say /
    we don't say" pair and a sample caption; two or three tagline options; the
-   picture style read from their reference photos; which logo goes on generated
-   pictures and where; the reel look; and the links that end their posts.
+   picture style read from their reference photos; where the logo goes; the
+   reel look; and the links that end their posts.
    Revise until they are happy. **Don't save before they say yes.**
 6. **Save once** with `update_brand_kit`: colours, logos, typefaces, voice,
    tagline, picture style, every reference photo as an example image with its
@@ -387,8 +392,8 @@ AssistantLabs Marketing once and picks their AI agent, then try again.
 A **template** is a recipe: one of the bases (`pulse`, `clean`, `bold` cut
 footage; `question`, `chat`, `guide` are drawn from words, with no footage) set
 up the brand's way. A **reel** brings its own clips, song, hook and caption
-lines and picks a template. Nothing here is AI-generated footage: our renderer
-cuts the owner's own clips.
+lines and picks a template. No AI model makes or edits anything here: our
+renderer cuts the owner's own clips and sets the words on them.
 
 ```
 list_reel_templates     the starters and the business's own templates
@@ -412,10 +417,9 @@ The working loop: `start_reel` → `preview_reel_plan` (do the words fit, are th
 clips long enough?) → `make_reel` at "test" → fix with `update_reel` → `make_reel`
 at "final" → `draft_post` with the finished video.
 
-**No song saved?** `get_song_maker_link` with a short English description of
-the sound (style, mood, instruments, tempo) gives the owner a link to Studio's
-song maker, filled in. Nothing is made from here: they read it, change it if
-they like, and make the song in the app. Then it is in `list_music`.
+**No song saved?** Use one the owner already has. They can send a link to
+their own song (`add_music_from_url`), or add one themselves in Studio → Music
+(the link `list_music` gives).
 
 ## The plan behind it
 

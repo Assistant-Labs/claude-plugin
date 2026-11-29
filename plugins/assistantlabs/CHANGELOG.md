@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.25.4 — 2026-11-29
+
+- **Songs come from your own library.** Claude no longer writes a song
+  description for Studio's song maker. Reels use the songs already in Studio →
+  Music, or a song you send by link. You can still make new songs in the app.
+- **A photo on your phone?** Ask how to send it and Claude gives you the upload
+  link right away.
+- **How a CRM list looks.** Ask how a list page is laid out and Claude reads
+  its design, columns and all.
+
 ## 0.25.3 — 2026-11-27
 
 - **The description fits.** 0.25.2's description ran over the 500-character

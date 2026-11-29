@@ -123,6 +123,11 @@ Tint one or two cards on a page, not all of them — colour that is everywhere
 says nothing. Read the result back with `get_page_design` before telling the
 owner it is done.
 
+**"How does the Workshops list look?"** is `get_page_design` with the target
+`rt:<recordTypeId>` (`list_design_targets` lists them): it returns the list page
+(`mainPage`) and the one-record page, or the defaults the app draws when nobody
+designed them. Read it before changing a list's table or columns.
+
 ## Values, the way a person writes them
 
 Write values as a person would and let the CRM normalise them: a link takes the
