@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.25.7 — 2026-11-30
+
+- **The listing names what you can run.** Social media posts, Meta ads, and
+  WhatsApp and email campaigns, in the description and the search keywords.
+
 ## 0.25.6 — 2026-11-30
 
 - **A fuller listing.** Documentation, support and terms links, more search

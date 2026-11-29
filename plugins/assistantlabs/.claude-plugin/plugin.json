@@ -1,8 +1,8 @@
 {
 	"name": "assistantlabs",
 	"displayName": "AssistantLabs — Personal Assistant for Business",
-	"version": "0.25.6",
-	"description": "Your personal assistant for business. WhatsApp, Instagram and email replies, helpdesk, CRM and lead follow-up, booking, social media, email marketing and Meta ads, for small businesses and Shopify stores. You approve everything that reaches a customer. Some answers come from other AI models that AssistantLabs runs (OpenAI, Anthropic and Google): the AI agent that replies to customers, AssistantLabs support, and features such as reading a website.",
+	"version": "0.25.7",
+	"description": "Your personal assistant for business. WhatsApp, Instagram and email replies, helpdesk, CRM and lead follow-up, booking, social media posts, Meta ads, and WhatsApp and email campaigns, for small businesses and Shopify stores. You approve everything that reaches a customer. Some answers come from other AI models that AssistantLabs runs (OpenAI, Anthropic and Google): the AI agent that replies to customers, AssistantLabs support, and features such as reading a website.",
 	"author": {
 		"name": "AssistantLabs",
 		"url": "https://assistantlabs.io"
@@ -43,7 +43,13 @@
 		"tasks",
 		"invoices",
 		"lead-generation",
-		"chatbot"
+		"chatbot",
+		"social-posts",
+		"whatsapp-marketing",
+		"whatsapp-campaigns",
+		"email-campaigns",
+		"facebook-ads",
+		"instagram-ads"
 	],
 	"repository": "https://github.com/Assistant-Labs/claude-plugin"
 }

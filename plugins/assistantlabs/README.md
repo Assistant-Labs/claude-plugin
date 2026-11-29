@@ -3,7 +3,7 @@
 **A personal assistant for your business, inside Claude.** It answers your
 customers on WhatsApp, Instagram, Messenger, email and website chat, and keeps
 the rest of the business moving: your helpdesk, CRM, leads, appointment
-bookings, tasks, social media posts, email campaigns and Meta ads.
+bookings, tasks, social media posts, Meta ads, and WhatsApp and email campaigns.
 
 **You stay in charge.** Anything that reaches a customer, goes public or spends
 money waits for your approval, which you can give with one tap on WhatsApp.
@@ -17,6 +17,8 @@ booking appointments, and recovering abandoned carts, all from one place.
 - "Which leads went cold this week?"
 - "Fill Thursday's empty appointment slots."
 - "Write this week's posts and an email campaign for the new collection."
+- "Send a WhatsApp campaign to everyone who asked about the price."
+- "Draft a Meta ad for the summer sale, paused."
 - "What are customers asking about most?"
 
 **Built for** small businesses, online stores (Shopify) and agencies.
