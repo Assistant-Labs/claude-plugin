@@ -1,7 +1,7 @@
 {
 	"name": "assistantlabs",
 	"displayName": "AssistantLabs — Personal Assistant for Business",
-	"version": "0.25.8",
+	"version": "0.25.9",
 	"description": "Your personal assistant for business. WhatsApp, Instagram and email replies, helpdesk, CRM and lead follow-up, booking, social media posts, Meta ads, and WhatsApp and email campaigns, for small businesses and Shopify stores. You approve everything that reaches a customer. Some answers come from other AI models that AssistantLabs runs (OpenAI, Anthropic and Google): the AI agent that replies to customers, AssistantLabs support, and features such as reading a website.",
 	"author": {
 		"name": "AssistantLabs",
@@ -12,7 +12,7 @@
 	"supportUrl": "https://assistantlabs.io/support",
 	"privacyPolicyUrl": "https://assistantlabs.io/al-privacy-policy.html",
 	"termsOfServiceUrl": "https://assistantlabs.io/al-terms-and-conditions.html",
-	"icon": "./icon.png",
+	"icon": "./icon.svg",
 	"license": "SEE LICENSE IN LICENSE",
 	"keywords": [
 		"assistantlabs",

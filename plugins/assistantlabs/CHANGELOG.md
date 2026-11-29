@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.25.9 — 2026-11-30
+
+- **The icon is a vector.** The same ring, drawn as SVG, so it stays sharp at
+  every size.
+
 ## 0.25.8 — 2026-11-30
 
 - **A shorter changelog.** Versions before 0.20.0 now live in the repository's
