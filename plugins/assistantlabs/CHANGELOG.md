@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.25.5 — 2026-11-29
+
+- **Outgoing webhooks and custom integrations are added in the app.** Claude
+  reads and tests them, and tells you the page to add one; it no longer takes
+  a webhook or API address itself.
+
 ## 0.25.4 — 2026-11-29
 
 - **Songs come from your own library.** Claude no longer writes a song

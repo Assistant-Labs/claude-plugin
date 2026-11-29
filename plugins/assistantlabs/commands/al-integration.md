@@ -42,12 +42,11 @@ believing it. Name the nearest real thing instead.
 
 ## Build it
 
-```
-create_custom_integration   — define the endpoint, auth, arguments
-list_custom_integrations    — what the agent can already reach
-```
-
-Or import an OpenAPI spec and get the endpoints in one step.
+The integration itself is added in the app, on the agent's Custom integrations
+page (`/app/assistants/:id/settings/custom-integrations/new`): the owner enters
+the endpoint and its sign-in there, or imports an OpenAPI spec. From here,
+`list_custom_integrations` shows what the agent can already reach. Your part is
+the design below, then handing them that page with what to fill in.
 
 - **Write the description for a model, not a developer.** It is the only thing
   deciding when the tool gets called. *"Checks live stock for a SKU. Use when a

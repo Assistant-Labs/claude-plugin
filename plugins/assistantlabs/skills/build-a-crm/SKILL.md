@@ -204,9 +204,10 @@ dry run first — read every row's result, fix, then run with dryRun false),
 others link to first, exactly as when building them (clinics before units,
 units before contracts), so link columns resolve by title.
 
-Other systems: `list_crm_webhooks`, `create_crm_webhook`, `test_crm_webhook`,
-`update_crm_webhook` — for "send it to our accounting / Make / Zapier".
-Webhooks are created off and switch on after a successful test.
+Other systems — "send it to our accounting / Make / Zapier": the owner adds the
+address in the CRM's Settings → Webhooks (`/settings/webhooks`). From here,
+`list_crm_webhooks` reads them and `test_crm_webhook` sends a test. Webhooks
+are saved off and switch on after a successful test.
 The other way in — "our billing system should update the plan field":
 `list_crm_inbound_webhooks`, `create_crm_inbound_webhook`,
 `update_crm_inbound_webhook`. It returns a URL (with its token, shown once)

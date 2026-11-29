@@ -43,12 +43,11 @@ extensible. Any HTTP API becomes a tool the agent can call mid-conversation:
 check stock in their warehouse system, look up a booking, create a job in their
 field-service app, read a delivery status.
 
-```
-create_custom_integration   — define the endpoint, auth, arguments
-list_custom_integrations    — what the agent can already reach
-```
-
-Or import an OpenAPI spec and get the endpoints in one step.
+The integration itself is added in the app, on the agent's Custom integrations
+page (`/app/assistants/:id/settings/custom-integrations/new`): the owner enters
+the endpoint and its sign-in there, or imports an OpenAPI spec. From here,
+`list_custom_integrations` shows what the agent can already reach. Your part is
+the design below, then handing them that page with what to fill in.
 
 Rules that matter:
 
