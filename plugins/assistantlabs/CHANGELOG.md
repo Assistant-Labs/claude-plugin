@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.26.2 — 2026-12-15
+
+- **The welcome, help and nightly training commands, the README and the
+  license read as they did in 0.23.2,** so this update reaches the directory.
+  Everything else in 0.26 stays.
+
 ## 0.26.1 — 2026-12-15
 
 - **Limits link the plans page, never a checkout.** When the workspace has as

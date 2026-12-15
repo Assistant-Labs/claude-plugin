@@ -3,7 +3,7 @@ description: Talk to AssistantLabs support — a question, a meeting with the te
 argument-hint: "[your question]"
 ---
 
-They asked for help from **AssistantLabs itself**, in the words after the command.
+They asked for help from **AssistantLabs itself**: `$ARGUMENTS`
 
 On the other side is our own support agent — the same one that answers the
 AssistantLabs WhatsApp line. It answers questions about the product, setup and
@@ -29,7 +29,7 @@ AssistantLabs connections:**
 
 Use the signed-in one whenever it answers; the login-free one otherwise.
 
-**If the words after the command say what they need, send them now.** They typed the command;
+**If `$ARGUMENTS` says what they need, send it now.** They typed the command;
 that is the request. No preview, no "shall I send this?".
 
 **If it is empty, ask what they need** with the real question control, header
@@ -92,20 +92,18 @@ next time they run `/al-help` or ask whether support answered.
 
 Neither connection has the tool, or the call fails — which is often exactly why
 they need help. **Do not send them to sign in first.** Give them the other doors,
-all at once, and let them pick. Each 🔗 line is a titled link to the page
-`get_assistantlabs_links` gives for it (it works without sign-in): support on
-WhatsApp, the support page, and a meeting with the team.
+all at once, and let them pick:
 
-> 🔗 **WhatsApp +972 55-938-0649** — the same support, on your phone
-> 🔗 **Support page** — chat with it in your browser
-> 🔗 **Book a meeting with the team**
+> 🔗 **[WhatsApp +972 55-938-0649](https://wa.me/972559380649)** — the same support, on your phone
+> 🔗 **[Support page](https://assistantlabs.io/support)** — chat with it in your browser
+> 🔗 **[Book a meeting with the team](https://booking.assistantlabs.io/book/assistantlabs)**
 > ✉️ **support@assistantlabs.io**
 
 In Hebrew:
 
-> 🔗 **וואטסאפ 055-938-0649** — אותה תמיכה, מהטלפון
-> 🔗 **דף התמיכה** — צ׳אט איתנו מהדפדפן
-> 🔗 **לקביעת פגישה עם הצוות**
+> 🔗 **[וואטסאפ 055-938-0649](https://wa.me/972559380649)** — אותה תמיכה, מהטלפון
+> 🔗 **[דף התמיכה](https://assistantlabs.io/support)** — צ׳אט איתנו מהדפדפן
+> 🔗 **[לקביעת פגישה עם הצוות](https://booking.assistantlabs.io/book/assistantlabs)**
 > ✉️ **support@assistantlabs.io**
 
 Mention `/al` after the doors, once, and only if the connection is the

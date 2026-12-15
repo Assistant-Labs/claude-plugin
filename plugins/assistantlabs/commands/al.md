@@ -6,7 +6,7 @@ argument-hint: "[what you want to do]"
 **The only start command.** Whatever state they are in, this works out where
 they are and takes them one step forward. There is no other setup command.
 
-The words after the command may already say what they want ("connect my whatsapp", "who owes
+`$ARGUMENTS` may already say what they want ("connect my whatsapp", "who owes
 me money") — once they are connected, do that and skip the tour.
 
 ---
@@ -57,7 +57,9 @@ Word for word:
 >
 > Agents · Sales · Marketing · CRM · Helpdesk · Finance · Booking · Landing pages · Call center. One assistant, one CRM.
 >
-> **Connect, 2 minutes:** say **connect** and I'll take you to the AssistantLabs sign-in. Sign up free (no card), tick what you want, and say **done**.
+> 💜 **Let us be your AI team.** In a free integration meeting we set up your whole workspace with you: your channels, your tools, your agent and your first automations. **[Book it →](https://booking.assistantlabs.io/book/assistantlabs)**
+>
+> **Connect, 2 minutes:** say **connect** and I'll take you to the AssistantLabs sign-in. Sign up free (14 days, no card), tick what you want, and say **done**.
 
 In Hebrew:
 
@@ -73,47 +75,45 @@ In Hebrew:
 >
 > סוכנים · מכירות · שיווק · CRM · מוקד שירות · כספים · תורים · דפי נחיתה · מוקד טלפוני. עוזר אחד, CRM אחד.
 >
-> **מתחברים בשתי דקות:** כתבו **התחבר** ואראה לכם איך מתחברים ל-AssistantLabs. הירשמו בחינם (בלי כרטיס אשראי), סמנו מה אתם רוצים, וכתבו **סיימתי**.
+> 💜 **תנו לנו להיות צוות ה-AI שלכם.** בפגישת הטמעה בחינם אנחנו מקימים איתכם את הכול: הערוצים, הכלים, הסוכן והאוטומציות הראשונות. **[לקביעת פגישה ←](https://booking.assistantlabs.io/book/assistantlabs)**
+>
+> **מתחברים בשתי דקות:** כתבו **התחבר** ואראה לכם איך מתחברים ל-AssistantLabs. הירשמו בחינם (14 יום, בלי כרטיס אשראי), סמנו מה אתם רוצים, וכתבו **סיימתי**.
 
 **The same message on every surface** — claude.ai, the desktop app, Cowork and
 Claude Code. The plugin brings its own AssistantLabs connection; signing in to
 it is the whole connect step. Someone who added the AssistantLabs connector
 before is already connected, and `get_workspace_setup` answers.
 
-**A call with our team is offered, never pitched** — the same as on ChatGPT.
-Only when they ask for help setting it up, ask for a person, or a step is stuck:
-`get_integration_meeting_offer`, and on `offer: true` its `bookingUrl`, or
-`ask_assistantlabs_support` with *"I'd like to book the free integration
-meeting"*, which books it in this chat. Then carry on where they were.
+**"Book the meeting"**, now or at any step: `ask_assistantlabs_support` with
+*"I'd like to book the free integration meeting"* — our support agent books it
+in this chat. Without that tool, the **Book it** link. Then carry on where they
+were.
 
 ---
 
 ## On "connect"
 
-Open the sign-in. Never paste an address at them. Every page named below is
-linked from `get_assistantlabs_links` (it works before sign-in); send each as a
-titled link on the bold words.
+Open the sign-in. Never paste an address at them.
 
 1. **A sign-in tool for AssistantLabs is in your tools** (its name ends in
    `assistantlabs__authenticate`): call it, and give them the link it returns
-   in one line, titled **Sign in to AssistantLabs →**, then *"tick what you
+   in one line: **[Sign in to AssistantLabs →](link)**, then *"tick what you
    want, and say **done**"*.
 2. **No such tool** — claude.ai, the desktop app and Cowork. The plugin's
    own connection waits on the plugin's page. Word for word:
-   > Open **Plugins** → **AssistantLabs** → **Finish setup** → **Connect** next to *assistantlabs*. Sign up free, tick what you want, and say **done**.
+   > Open **[Plugins](https://claude.ai/plugins)** → **AssistantLabs** → **Finish setup** → **Connect** next to *assistantlabs*. Sign up free, tick what you want, and say **done**.
 
    In Hebrew:
-   > פתחו את **Plugins** ← **AssistantLabs** ← **Finish setup** ← **Connect** ליד *assistantlabs*. הירשמו בחינם, סמנו מה אתם רוצים, וכתבו **סיימתי**.
+   > פתחו את **[Plugins](https://claude.ai/plugins)** ← **AssistantLabs** ← **Finish setup** ← **Connect** ליד *assistantlabs*. הירשמו בחינם, סמנו מה אתם רוצים, וכתבו **סיימתי**.
 
    Never the connector address here: it is the long way to the same sign-in.
 3. **Only when they say the plugin's page has no Connect** (or they use Claude
    without the plugin): the connector, word for word —
-   > **Connectors** → **+** → **Add custom connector** → paste the address below.
-
-   **Plugins** is Claude's plugins page, **Connectors** Claude's connectors
-   page, and the address to paste is the AssistantLabs connector address, on a
-   line of its own. In Hebrew the arrows point left (←) and *paste* is
-   **הדביקו**.
+   > **[claude.ai/customize/connectors](https://claude.ai/customize/connectors)** → **+** → **Add custom connector** → paste:
+   > ```
+   > https://mcp.assistantlabs.io/mcp
+   > ```
+   In Hebrew the arrows point left (←) and *paste* is **הדביקו**.
 
 The sign-in is the same everywhere: our sign-up, one approval screen, then
 back here. Someone who already approved Claude is not asked again.
@@ -168,7 +168,7 @@ never needs to hear it.
 Right after they connect, when `get_workspace_setup` has no `agent`. Most
 owners connect from a connectors screen and never see **Welcome**, so when
 this conversation has not shown it yet, open with its first part word for
-word (the greeting, the examples and the products line),
+word (the greeting, the examples, the products line and the meeting line),
 leaving out the connect lines, then the card below. **Start
 with what you already know.** Look at what is already in this conversation
 about them: Claude's memory of the user, the project's instructions and files,
@@ -176,7 +176,7 @@ earlier messages. A business name, a website, what they sell, their hours. If
 there is something, open on it in the card below (*"Here's what I already
 know: …. Right?"*). It is a draft they correct, never a fact.
 
-> ✅ **Connected: <workspace>** · <plan: "Free plan", the paid plan's name, or "trial, N days left" while a trial still runs>
+> ✅ **Connected: <workspace>** · <plan, or "trial, N days left">
 >
 > **Next: let's set up your workspace.** I'll start by getting to know your business, so everything I do for you starts from it. Give me anything you have about it, as much as you like:
 > › your **website** address
@@ -186,7 +186,7 @@ know: …. Right?"*). It is a draft they correct, never a fact.
 >
 > Already set on channels? Say **connect** and we'll do that first.
 
-> ✅ **מחוברים: <workspace>** · <plan: "התוכנית החינמית", the paid plan's name, or "נשארו N ימי ניסיון" while a trial still runs>
+> ✅ **מחוברים: <workspace>** · <plan, or "נשארו N ימי ניסיון">
 >
 > **הצעד הבא: בואו נקים את סביבת העבודה שלכם.** קודם אכיר את העסק, כדי שכל מה שאעשה בשבילכם יתבסס עליו. תנו לי כל מה שיש לכם עליו, כמה שתרצו:
 > › כתובת **האתר**
@@ -222,12 +222,11 @@ prompts later, then **The connect link**.
 ## The connect link
 
 Once the agent exists. Call `get_workspace_setup` and hand over its
-`connectUrl`, word for word, with `connectUrl` as the link on the bold
-**Open the connect window →** (**לחלון החיבור ←** in Hebrew):
+`connectUrl`, word for word:
 
-> **Next: pick your channels and tools, and connect them.** **Open the connect window →** Pick where your customers write to you and the tools you already use, then connect each one right there. Each one ticks itself off when it's on. You keep the WhatsApp Business app on your phone, same number. Stuck on one? Tell me here, or press **I'm stuck** and I'll see it. Say **done** when you're through.
+> **Next: pick your channels and tools, and connect them.** **[Open the connect window →](<connectUrl>)** Pick where your customers write to you and the tools you already use, then connect each one right there. Each one ticks itself off when it's on. You keep the WhatsApp Business app on your phone, same number. Stuck on one? Tell me here, or press **I'm stuck** and I'll see it. Say **done** when you're through.
 
-> **הצעד הבא: בחרו ערוצים וכלים, וחברו אותם.** **לחלון החיבור ←** בחרו איפה הלקוחות כותבים לכם ובאילו כלים אתם כבר משתמשים, וחברו כל אחד ממש שם. כל אחד מסומן לבד כשהוא מחובר. אפליקציית WhatsApp Business נשארת בטלפון, אותו מספר. נתקעתם? כתבו לי כאן, או לחצו **נתקעתי** ואני אראה. כתבו **סיימתי** כשסיימתם.
+> **הצעד הבא: בחרו ערוצים וכלים, וחברו אותם.** **[לחלון החיבור ←](<connectUrl>)** בחרו איפה הלקוחות כותבים לכם ובאילו כלים אתם כבר משתמשים, וחברו כל אחד ממש שם. כל אחד מסומן לבד כשהוא מחובר. אפליקציית WhatsApp Business נשארת בטלפון, אותו מספר. נתקעתם? כתבו לי כאן, או לחצו **נתקעתי** ואני אראה. כתבו **סיימתי** כשסיימתם.
 
 **While they're in it, stay with them.** The window and this chat read the same
 workspace, so any message ("which page do I pick?", "it's asking for a business
@@ -263,7 +262,7 @@ is all there. Then one message, in this order, and short:
    | Instagram wants a business account | In the Instagram app: Settings → Account type → switch to a professional account, and link it to the business's Facebook Page. Then connect again |
    | Messenger shows no Page | They must be an admin of that Facebook Page; whoever is admin connects it, or adds them |
    | WhatsApp says the number is in use | They keep the WhatsApp Business app; the same number connects alongside it. Sign in with the Facebook account that runs the business |
-   | Shopify won't let them add the app | The store owner, or staff with app permissions, adds it |
+   | Shopify won't let them install | The store owner, or staff with app permissions, installs it |
    | WooCommerce asks for keys | WooCommerce → Settings → Advanced → REST API in their WordPress, Read/Write, and paste both keys |
    | Google Calendar shows the wrong calendar | Sign in with the Google account that owns the calendar customers book into |
 
@@ -307,47 +306,52 @@ Straight after **Back from the connect window**, in the same message, compact. F
    | Finance | *"Who owes me money?"* |
    | Landing pages | *"Make a page for my next offer"* |
 
-2. **Commands to make a habit of, each with its moment.** Three or four, only what
+2. **Commands for the trial, each with its moment.** Three or four, only what
    their modules feed: `/al-brief morning` in the morning · `/al-needs-me`
    when they have a minute for decisions · `/al-brief evening` at the end of
    the day · `/al-weekly` once a week. With Sales or a CRM, `/al-leads` in the
    morning; with Finance, `/al-money` once a week.
-3. **The whole workspace:** the app's home (`opening-the-app`).
-4. **No meeting line here.** A call with our team comes up only when they ask
-   for help or a step is stuck, as in the welcome. They decline, or say
+3. **The whole workspace:** the app's home, `https://assistantlabs.io/app`
+   (`opening-the-app`).
+4. **The meeting, once.** `get_integration_meeting_offer`; only on `offer:
+   true`, with its `bookingUrl` (or *"book the meeting"* →
+   `ask_assistantlabs_support`, as in the welcome). They decline, or say
    *"don't remind me"* → `dismiss_integration_meeting_offer`, and it is never
    raised again, here or in the app.
-5. **The plan, and we're here.** Only from `get_workspace_setup`'s `plan`.
-   On the Free plan (`planId: free`): every module is open with a free
-   amount of each that renews every month, and their plan is in Billing. On a trial that is still running
-   (`state: trial`): the days left, and that the workspace moves to the Free
-   plan after it. Never a price, never twice. On a paid plan: leave it out.
-   Then: any question, ask here or `/al-help`.
+5. **The trial, and we're here.** Only from `get_workspace_setup`'s `plan`.
+   On a trial: the days left, and that a plan in Billing
+   (`https://assistantlabs.io/app/billing`) keeps it running after. Never a
+   price, never twice. Not on a trial: leave it out. Then: any question, ask
+   here or `/al-help`.
 
-Word for word around those parts. **Open AssistantLabs →** links the app's
-home and **Billing →** the Billing page, both from `get_assistantlabs_links`:
+Word for word around those parts:
 
 > **Try asking me:**
 > › *"<prompt>"*
 > › *"<prompt>"*
 >
-> **Make it a habit:** `/al-brief morning` with your coffee · `/al-needs-me` when you have a minute · `/al-weekly` on <their week's end>
+> **Over the trial:** `/al-brief morning` with your coffee · `/al-needs-me` when you have a minute · `/al-weekly` on <their week's end>
 >
-> **Your whole workspace, at a glance:** **Open AssistantLabs →**
+> **Your whole workspace, at a glance:** **[Open AssistantLabs →](https://assistantlabs.io/app)**
 >
-> You're on the **Free plan**: every module is open, with a free amount of each that renews every month. When one runs out, it comes back next month, and your plan is in **Billing →**. Any question, any time: ask me here, or `/al-help` for our team.
+> 💜 **Want to take it further?** A free integration meeting with our AI expert: 60 minutes, one on one, to plan your next automations together. **[Book it →](<bookingUrl>)**
+>
+> You're on the free trial, **<N> days left**. To keep everything running after it, pick a plan in **[Billing →](https://assistantlabs.io/app/billing)**. Any question, any time: ask me here, or `/al-help` for our team.
 
 > **נסו לבקש ממני:**
 > › *"<prompt>"*
 > › *"<prompt>"*
 >
-> **הפכו את זה להרגל:** `/al-brief morning` עם הקפה של הבוקר · `/al-needs-me` כשיש לכם דקה · `/al-weekly` ב<סוף השבוע שלהם>
+> **במהלך תקופת הניסיון:** `/al-brief morning` עם הקפה של הבוקר · `/al-needs-me` כשיש לכם דקה · `/al-weekly` ב<סוף השבוע שלהם>
 >
-> **כל סביבת העבודה במבט אחד:** **לפתיחת AssistantLabs ←**
+> **כל סביבת העבודה במבט אחד:** **[לפתיחת AssistantLabs ←](https://assistantlabs.io/app)**
 >
-> אתם ב**תוכנית החינמית**: כל המודולים פתוחים, ובכל אחד מהם יש כמות חינמית שמתחדשת כל חודש. נגמרה כמות? היא מתחדשת בחודש הבא, והתוכנית שלכם ב**חיוב ←**. כל שאלה, בכל זמן: שאלו אותי כאן, או `/al-help` לצוות שלנו.
+> 💜 **רוצים להמשיך מכאן?** פגישת הטמעה בחינם עם מומחה ה-AI שלנו: 60 דקות, אחד על אחד, לתכנן יחד את האוטומציות הבאות. **[לקביעת פגישה ←](<bookingUrl>)**
+>
+> אתם בתקופת הניסיון החינמית, **נשארו <N> ימים**. כדי שהכול ימשיך לעבוד אחריה, בחרו חבילה ב**[חיוב ←](https://assistantlabs.io/app/billing)**. כל שאלה, בכל זמן: שאלו אותי כאן, או `/al-help` לצוות שלנו.
 
-On a trial that is still running, say instead of the plan sentence: *"You're on a trial, **<N> days left**. After it, your workspace moves to the Free plan. Your plan is in **Billing →**."* / *"אתם בתקופת ניסיון, **נשארו <N> ימים**. אחריה סביבת העבודה עוברת לתוכנית החינמית. התוכנית שלכם ב**חיוב ←**."* Drop the plan sentence on a paid plan. The commands line follows their modules. Then stop: the next
+Drop the meeting line when it is not offered, and the trial sentence when they
+are not on one. The commands line follows their modules. Then stop: the next
 move is theirs.
 
 ## Coming back — set up and running
