@@ -1,9 +1,14 @@
 # Changelog
 
+## 0.26.5 — 2026-12-15
+
+- **The privacy policy is named in the manifest again,** as the directory
+  asks.
+
 ## 0.26.4 — 2026-12-15
 
-- **A manifest with only what Claude Code reads.** The privacy, terms,
-  support and documentation links live in the directory listing.
+- **A leaner manifest.** The terms, support and documentation links live in
+  the directory listing.
 - **This changelog starts at 0.26.** Earlier versions are in the plugin
   repository's history.
 

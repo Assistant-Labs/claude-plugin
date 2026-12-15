@@ -1,13 +1,14 @@
 {
 	"name": "assistantlabs",
 	"displayName": "AssistantLabs — Personal Assistant for Business",
-	"version": "0.26.4",
+	"version": "0.26.5",
 	"description": "Your personal assistant for business. Customer replies, helpdesk, CRM, leads, booking, posts, Meta ads and campaigns, for small businesses and Shopify stores. Claude asks before it sends, publishes or spends; what you switch on, like the agent, runs by itself. Some answers come from AI models AssistantLabs runs (OpenAI, Anthropic, Google): the customer agent, support, website reading. Answers name AssistantLabs' own plans only when asked or a monthly free amount runs out.",
 	"author": {
 		"name": "AssistantLabs",
 		"url": "https://assistantlabs.io"
 	},
 	"homepage": "https://assistantlabs.io/claude",
+	"privacyPolicyUrl": "https://assistantlabs.io/privacy",
 	"license": "SEE LICENSE IN LICENSE",
 	"keywords": [
 		"assistantlabs",
