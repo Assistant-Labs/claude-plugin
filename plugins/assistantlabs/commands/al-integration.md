@@ -3,7 +3,7 @@ description: Connect your agent to a system you already run
 argument-hint: "<the system, or what it should be able to check>"
 ---
 
-They want their agent connected to: `$ARGUMENTS`. Read `build-a-custom-app`
+They want their agent connected to what they named after the command. Read `build-a-custom-app`
 first — this command is its Custom Integration path, taken deliberately.
 
 **This and `/al-build` are different doors.** `/al-build` is "make it do
@@ -15,7 +15,7 @@ value — not a nightly sync, not a report.
 ## Who this is for
 
 **A workspace, and a paying account.** This builds against their live systems
-and puts a new tool in front of real customers; it is not part of a free trial.
+and puts a new tool in front of real customers; it is not part of the Free plan.
 
 - **Check before you build, not after.** No workspace → `/al`. Not on a
   paid plan → say so once, plainly, name what it would let them do, and stop.

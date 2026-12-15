@@ -23,24 +23,21 @@ booking appointments, and recovering abandoned carts, all from one place.
 
 **Built for** small businesses, online stores (Shopify) and agencies.
 
-It runs on your own [AssistantLabs](https://assistantlabs.io) workspace, so it
+It runs on your own AssistantLabs workspace, so it
 reaches the channels and apps your business already uses: WhatsApp, email, your
 website chat, your store, your CRM, your task board.
 
 ---
 
-## Install
+## Getting started
 
 Add **AssistantLabs** from the Claude plugin directory: in claude.ai or Cowork,
 open **Plugins** and search for AssistantLabs; in Claude Code, its plugin
-directory lists it too. Claude Code's own guide covers adding a plugin from a
-marketplace: https://code.claude.com/docs/en/plugins/install
+directory lists it too.
 
 Then, in the folder you want to run your business from:
 
-```
-/al
-```
+> /al
 
 That is the only command you have to remember. It works out where you are —
 brand new, half set up, or running for months — and takes you one step forward.
@@ -111,6 +108,55 @@ It will never send a message because nobody was around to say no.
 
 ---
 
+## What its tools can do
+
+The plugin connects to the AssistantLabs server, and its tools act on your
+workspace. In plain words, some of them:
+
+- **Send**: WhatsApp, Instagram, Messenger and email messages to your
+  customers, WhatsApp template messages, replies on helpdesk tickets,
+  appointment messages, email and WhatsApp campaigns, test emails, and
+  WhatsApp messages to you, the owner.
+- **Publish**: social media posts, landing pages, Meta ads, sales journeys
+  that message customers on their own, and changes to your WordPress site.
+  Each of these can also be taken down again.
+- **Spend**: a Meta ad that is switched on spends from your own ad account.
+- **Delete**: contacts, CRM records, companies, tasks, files, notes,
+  segments, campaigns, posts, ads, media, landing pages, workflows and
+  templates.
+- **Change access**: CRM roles, helpdesk team members, and team members'
+  phones linked to the workspace.
+
+Every one of these waits for your yes in the chat first (see *The deal*
+above). Reading, searching and drafting change nothing.
+
+---
+
+## Campaigns, consent and opt-outs
+
+- **Email campaigns** carry an unsubscribe link in every email. Whoever
+  unsubscribes is not emailed by a campaign again.
+- **WhatsApp campaigns** go out as WhatsApp templates that Meta approved,
+  to people who gave the business their number.
+- **SMS campaigns** go only to people who agreed to SMS marketing, and every
+  SMS ends with a removal link, as Israeli law requires.
+- **Anyone who replies that they want to stop** (for example "stop" or "הסר")
+  is marked as opted out, and no template or campaign message reaches them
+  after that.
+- Who gets a campaign is your list, and you approve each send. AssistantLabs
+  does not buy or supply lists of people to contact.
+
+---
+
+## AssistantLabs' own plans in the answers
+
+The plugin is made by AssistantLabs, and some answers name AssistantLabs' own
+plans: when you ask about plans or prices, and when a monthly free amount on
+your workspace has run out, the answer says what ran out and links the plans
+page. Nothing else in the answers promotes AssistantLabs.
+
+---
+
 ## What it never does
 
 - Sends, spends, or deletes without a specific yes
@@ -147,9 +193,7 @@ everything, files everything, sends nothing. You wake up to a WhatsApp message
 with the four lines that matter — and anything that needs you comes with
 buttons.
 
-```
-/schedule weekdays at 08:30 → /al-brief morning
-```
+> /schedule weekdays at 08:30 → /al-brief morning
 
 Set up when you're ready — it's optional, like the brief itself: it creates two
 message templates on your own WhatsApp
@@ -169,11 +213,11 @@ Some answers come from AI models that AssistantLabs runs, not from Claude:
   the agent, or a test customer message.
 
 They use models from OpenAI, Anthropic and Google, run by AssistantLabs under
-its [privacy policy](https://assistantlabs.io/al-privacy-policy.html).
+its privacy policy, linked from this plugin's details.
 
 ## What you need
 
-- An [AssistantLabs](https://assistantlabs.io) account. Free to start. **Don't
+- An AssistantLabs account. Free to start. **Don't
   have one? Run `/al` anyway** — it walks you through it and picks up
   on its own once you're in.
 - An assistant, and at least one channel your customers actually use — WhatsApp,
@@ -184,4 +228,4 @@ Setup takes a few minutes and **can be interrupted**. Stop halfway, come back
 tomorrow, and `/al` resumes rather than starting over — setup lives in your
 workspace, so the app shows the same progress.
 
-Built by [AssistantLabs](https://assistantlabs.io).
+Built by AssistantLabs.

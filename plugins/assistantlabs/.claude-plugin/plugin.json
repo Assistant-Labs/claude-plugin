@@ -1,8 +1,8 @@
 {
 	"name": "assistantlabs",
 	"displayName": "AssistantLabs — Personal Assistant for Business",
-	"version": "0.25.9",
-	"description": "Your personal assistant for business. WhatsApp, Instagram and email replies, helpdesk, CRM and lead follow-up, booking, social media posts, Meta ads, and WhatsApp and email campaigns, for small businesses and Shopify stores. You approve everything that reaches a customer. Some answers come from other AI models that AssistantLabs runs (OpenAI, Anthropic and Google): the AI agent that replies to customers, AssistantLabs support, and features such as reading a website.",
+	"version": "0.26.0",
+	"description": "Your personal assistant for business. WhatsApp, Instagram and email replies, helpdesk, CRM and lead follow-up, booking, social posts, Meta ads, and WhatsApp and email campaigns, for small businesses and Shopify stores. You approve everything that reaches a customer. Some answers come from AI models AssistantLabs runs (OpenAI, Anthropic, Google): the customer agent, support, website reading. Answers name AssistantLabs' own plans only when asked or a monthly free amount runs out.",
 	"author": {
 		"name": "AssistantLabs",
 		"url": "https://assistantlabs.io"

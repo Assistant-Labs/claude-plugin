@@ -7,7 +7,9 @@ description: >
   "I need a page for the summer sale", "a page for my Facebook ad", "change the
   headline on my page", "publish the page" or "who signed up on the page".
   Covers the short brief, the draft and its preview link, changes
-  by instruction, publishing only on the owner's yes, and connecting the agent.
+  by instruction, copies and translations, publishing only on the owner's yes,
+  deleting, the workspace's own domain and tracking tags, and connecting the
+  agent.
 ---
 
 # Building a landing page
@@ -87,10 +89,19 @@ preview link (it shows the change straight away).
 `update_landing_page` also sets the page's address (`slug`) and its internal
 title.
 
+- **A variant** (another offer, another audience) — `duplicate_landing_page`
+  copies the page into a new draft on its own address, then change the copy.
+- **Another language** — `add_landing_page_translation` with the translated
+  `content`: same address under `/p/en/…`, published on its own. Two pages
+  made separately, one per language, become one with
+  `join_landing_page_translations` (the moved page's old address forwards).
+- **Deleting** — `delete_landing_page` deletes a draft for good. A live page is
+  refused until it is taken down. It is 🔴: their yes to that page by name.
+
 ## 4. Publish — only on their yes
 
 `publish_landing_page` puts the page on its public address,
-`pages.assistantlabs.io/p/{slug}`, under the business's name. It is 🔴 in
+AssistantLabs' pages address (`get_landing_page_links` gives it), under the business's name. It is 🔴 in
 `autonomy-and-approvals`:
 
 - **Only on the owner's yes to this page, in this conversation, after they
@@ -118,6 +129,28 @@ Straight after the first page, `get_pages_settings`:
   switching on something that messages people by itself. Show the exact
   template and get their yes first. It goes only to people who ticked consent;
   keep the consent box on the form whenever a follow-up is planned.
+
+## Workspace settings
+
+`update_pages_settings` changes what every page starts from (business name,
+language, theme, WhatsApp number) and the Google / Meta tracking ids every
+published page carries. Tracking and the WhatsApp number change live pages at
+once, so read the current values back and get the owner's yes.
+`disconnect_landing_pages_agent` stops sending leads to the agent.
+
+**Their own domain** — connected in the Pages app (Settings → Domain), next
+to the DNS records it shows them; DNS can take up to a day. `get_pages_settings`
+says which domain is connected and whether it answers yet, and
+`remove_pages_domain` takes it off — the pages go back to our address. The
+domain is an add-on: a workspace without it is refused.
+
+**Shared looks and sections** — a saved design (`create_page_design`) or a
+saved section (`create_page_widget`) is reused across pages. Changing or
+deleting one changes every live page that uses it at once, so that is their
+call.
+
+Images are web addresses. This connection does not make or upload images: the
+owner adds them in the Pages editor, or sends an image address.
 
 ## Afterwards
 

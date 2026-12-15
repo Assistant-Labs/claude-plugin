@@ -3,7 +3,7 @@ description: The weekly review — what moved, what's at risk, what needs you
 argument-hint: "[this week|last week] "
 ---
 
-Produce the weekly review for `$ARGUMENTS` (default: the last seven days).
+Produce the weekly review for the period named after the command (default: the last seven days).
 
 Read `weekly-report` first — it holds the one number, the sections, and the
 sources. Then `reporting-to-the-owner` for the voice.

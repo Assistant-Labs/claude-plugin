@@ -1,15 +1,16 @@
 ---
 name: marketing
 description: >
-  The Marketing product, end to end — social posts, messaging campaigns (email
-  and WhatsApp templates in one journey) and the email templates they are
+  The Marketing product, end to end — social posts, messaging campaigns (email,
+  WhatsApp templates and SMS in one journey, sent now or scheduled) and the email templates they are
   written from, the brand kit and media library,
   Instagram comment-and-DM automations, Meta ads, and the strategy, research and
   product profile behind all of it. What can be drafted freely, the four moments
   that stop for the owner (publish, send, switch on, spend), which permission
   each one needs, and how to tell what actually went out. Use for "write a
   post", "send a newsletter", "email my customers", "WhatsApp my customers a
-  promotion", "who read / replied to the campaign", "make an email template",
+  promotion", "text my customers", "send an SMS campaign", "schedule the campaign
+  for Sunday", "who read / replied to the campaign", "make an email template",
   "reply to everyone who comments", "run an ad", "how did the post do", "change
   our logo or colours", "make us a brand kit", "make a reel template", "edit this
   reel", "research our competitors", or anything about the marketing plan.
@@ -28,12 +29,10 @@ newsletter, the exact audience with its number, and one question.
 
 ## Start here
 
-```
-get_marketing_overview     connected social accounts, recent posts, what needs attention
-get_product_profile        what the business sells, its prices, what makes it different
-get_strategy               the goals, the audience, the channels, the ad budget rules
-get_brand_kit              logo, colours, typefaces, voice, tagline
-```
+> get_marketing_overview     connected social accounts, recent posts, what needs attention
+> get_product_profile        what the business sells, its prices, what makes it different
+> get_strategy               the goals, the audience, the channels, the ad budget rules
+> get_brand_kit              logo, colours, typefaces, voice, tagline
 
 **Read the profile and the strategy before writing a word.** They are the
 business's own answers to "who is this for and what are we trying to do" — a
@@ -75,16 +74,14 @@ write.
 
 ## Posts
 
-```
-draft_post              one post or story, saved as a draft — nothing goes out
-edit_post               change its words, media or format while it is not out
-list_posts              every post, with where it went and where it failed; by status, post or story, and days
-get_post                one post in full, a row per account
-publish_post            🔴 real and public, now
-schedule_post           🔴 real and public, at a time — it goes out by itself
-cancel_scheduled_post   back to a draft before its time
-get_performance         how posts and accounts are doing
-```
+> draft_post              one post or story, saved as a draft — nothing goes out
+> edit_post               change its words, media or format while it is not out
+> list_posts              every post, with where it went and where it failed; by status, post or story, and days
+> get_post                one post in full, a row per account
+> publish_post            🔴 real and public, now
+> schedule_post           🔴 real and public, at a time — it goes out by itself
+> cancel_scheduled_post   back to a draft before its time
+> get_performance         how posts and accounts are doing
 
 - **"Post it Friday at 9" is `schedule_post`**, with the time on the owner's
   clock (`localTime: "2026-11-27T09:00"`). Leave out `timeZone` and their own
@@ -121,30 +118,35 @@ get_performance         how posts and accounts are doing
 Pages and Instagram accounts already on their agent; `import_channels` adds them
 with no sign-in at all. YouTube, TikTok, or Instagram on its own need a person
 in a browser — `get_channel_connect_link` returns the link to hand over. If
-those tools are not there, the owner connects accounts themselves at
-`https://marketing.assistantlabs.io/settings/channels`.
+those tools are not there, the owner connects accounts themselves on
+Marketing's social accounts page (`get_assistantlabs_links`).
 
-## Messaging campaigns — email and WhatsApp
+## Messaging campaigns — email, WhatsApp and SMS
 
 A campaign is a short journey: a message, a wait, maybe a check on what the
-person did, another message. Each message is either an **email** (through the
-email channel of the agent the workspace is connected to) or a **WhatsApp
-template** (from that agent's WhatsApp number). Mix them freely — "WhatsApp
-first, an email two days later to whoever has not read it" is one campaign.
+person did, another message. Each message is an **email** (through the
+email channel of the agent the workspace is connected to), a **WhatsApp
+template** (from that agent's WhatsApp number) or an **SMS** (plain text, from
+the workspace's approved SMS sender name). Mix them freely — "WhatsApp
+first, an email two days later to whoever has not read it, an SMS the day
+before the sale ends" is one campaign.
 The app calls this tab **Messaging**; the tool names still say "email" because
 they are older than WhatsApp.
 
-```
-list_email_campaigns              every campaign, its numbers — and whether email and WhatsApp can go out at all
-list_campaign_whatsapp_templates  the agent's WhatsApp templates, approved first — the only thing a WhatsApp step can send
-create_email_campaign             a draft: name, audience, steps
-update_email_campaign             change any of them
-preview_email_audience            how many people, per channel, with a sample — before saving
-get_email_campaign                the whole thing, its per-step numbers, and `problems`
-launch_email_campaign             🔴
-pause_email_campaign              the brake
-list_email_campaign_recipients    who got each message, who read / opened, clicked, replied — and what they said
-```
+> list_email_campaigns              every campaign, its numbers — and whether email and WhatsApp can go out at all
+> list_campaign_whatsapp_templates  the agent's WhatsApp templates, approved first — the only thing a WhatsApp step can send
+> create_email_campaign             a draft: name, audience, steps
+> update_email_campaign             change any of them
+> preview_email_audience            how many people, per channel, with a sample — before saving
+> get_email_campaign                the whole thing, its per-step numbers, and `problems`
+> launch_email_campaign             🔴 now, or scheduled with `at`
+> unschedule_email_campaign         a scheduled campaign back to a draft — nothing was sent
+> pause_email_campaign              the brake
+> resume_email_campaign             🔴 a paused one carries on
+> add_person_to_email_campaign      🔴 one person, by email, into a running campaign
+> duplicate_email_campaign          a copy as a new draft
+> delete_email_campaign             a draft or finished one, gone
+> list_email_campaign_recipients    who got each message, who read / opened, clicked, replied — and what they said
 
 **WhatsApp is templates only — never free text.** A campaign reaches people who
 have not written in, and outside a 24-hour window WhatsApp delivers nothing but
@@ -153,6 +155,18 @@ a template the business got approved. Build the step from
 `template` fields, and fill its blanks (`variables`). If there is no approved
 template that says what the owner wants, say so — creating and approving one is
 a separate job on the agent's WhatsApp channel, and it takes Meta time.
+
+**SMS is plain text, and it has two things only the owner can set up.** An SMS
+step is just its words (`text`, up to 1,005 characters, `{{firstName|there}}`
+works) and a wait. The business name it comes from and a removal link are
+added to every SMS automatically, so do not write them in. Before any SMS can
+go out, the workspace needs an **approved SMS sender name** and the owner must
+**accept the SMS terms** — both in the Marketing app, never from here.
+`get_email_campaign` lists either one that is missing in `problems`, with the
+link; pass that link on as it is. An SMS reaches only people who have a phone
+and agreed to SMS marketing; the recipients list says `no_sms_consent` for the
+rest. A long SMS is sent as several parts and each part is charged, so keep it
+short and say so when it is not.
 
 **Build it in this order, and do not skip the second step.**
 
@@ -181,21 +195,26 @@ a separate job on the agent's WhatsApp channel, and it takes Meta time.
    refused, so read them instead of trying.
 5. **One test, to the owner.** `send_campaign_test_email` sends one step: an
    email step to an address (marked as a test), a WhatsApp step to a phone
-   number. It is still a message from the business: it asks.
+   number, an SMS step to one team member's phone with its country code. It is
+   still a message from the business: it asks.
 6. **The yes.** Put it to the owner as one decision — *"Send 'Spring sale' to
    412 people now? A WhatsApp message goes to the 380 with a phone straight
    away, and two days later an email to whoever has not read it. WhatsApp
    charges you for each marketing message it delivers."* Then
    `launch_email_campaign`.
 
-**Launching is immediate.** Everyone in the audience is enrolled and the first
-message leaves at once. There is no "schedule for Tuesday" on the launch — a
-wait belongs on a step.
+**Launching is immediate unless it is scheduled.** Without a time, everyone in
+the audience is enrolled and the first message leaves at once. With `at` on
+the launch (or a `startAt` saved on the campaign) it waits and starts by
+itself then — enrolling whoever matches the audience *at that moment*, which
+can be more or fewer than the number the owner agreed today; say so in the
+yes. `unschedule_email_campaign` takes a scheduled one back to a draft, and
+nothing has been sent. A wait between messages still belongs on a step.
 
-**WhatsApp costs money per message.** Meta charges the business for every
-marketing template it delivers. That makes a WhatsApp campaign's launch a money
-decision as well as a sending one: say the number of WhatsApp messages in the
-yes, every time.
+**WhatsApp and SMS cost money per message.** Meta charges the business for
+every marketing template it delivers, and every SMS part is charged too. That
+makes such a launch a money decision as well as a sending one: say how many
+WhatsApp messages and SMS go out in the yes, every time.
 
 **Did they agree to hear from the business?** A list nobody consented to is not
 an audience (see `growth-and-leads`). When the owner is not sure, use only the
@@ -230,13 +249,11 @@ Templates live in Studio. Each is a designed email filed under a category and
 tags, and a campaign email takes a **copy** of one — editing a template later
 never changes a campaign that is already going out.
 
-```
-get_email_design_catalog    the styles, the blocks, the ready-made starters, the brand
-list_email_templates        what they already have
-create_email_template       a new one
-update_email_template       change it
-send_email_template_test    🔴 one test, to one address
-```
+> get_email_design_catalog    the styles, the blocks, the ready-made starters, the brand
+> list_email_templates        what they already have
+> create_email_template       a new one
+> update_email_template       change it
+> send_email_template_test    🔴 one test, to one address
 
 **Call `get_email_design_catalog` before building one.** It returns the five
 styles (clean, bold, elegant, playful, minimal), the block types and their
@@ -267,14 +284,12 @@ the yes, unless they asked for exactly that change.
 A rule that watches comments or messages on a connected Instagram account and
 answers — the usual one is *"comment GUIDE and I'll DM you the link"*.
 
-```
-list_instagram_accounts              is Instagram actually delivering to us?
-list_instagram_posts / list_instagram_comments   what people really write
-preview_instagram_automation         a dry run — nothing is sent
-create_instagram_automation          save it switched OFF
-update_instagram_automation          🔴 `enabled: true` is what starts it
-get_instagram_automation_activity    what it answered, and what failed
-```
+> list_instagram_accounts              is Instagram actually delivering to us?
+> list_instagram_posts / list_instagram_comments   what people really write
+> preview_instagram_automation         a dry run — nothing is sent
+> create_instagram_automation          save it switched OFF
+> update_instagram_automation          🔴 `enabled: true` is what starts it
+> get_instagram_automation_activity    what it answered, and what failed
 
 - **Check the account is ready first.** `list_instagram_accounts` says whether
   comments and messages are reaching us. If not, a rule can be perfect and never
@@ -294,18 +309,16 @@ get_instagram_automation_activity    what it answered, and what failed
 Meta ads of any kind. Without `setup` an ad opens a WhatsApp chat with the
 business; `setup` makes it any other kind Meta offers.
 
-```
-get_ads_connection          which ad account, Page and WhatsApp number — or nothing connected
-get_ad_options              what the account has: pixels, apps, Instagram, instant forms, catalogs, minimum budget
-list_ads / get_ad           what exists, and its state
-search_ad_interests         Meta's own targeting interests
-list_ad_whatsapp_numbers    where a click-to-WhatsApp ad lands
-create_ad / update_ad       a draft — nothing on Meta, nothing spent
-check_ad                    what is still missing before it can go to Meta
-launch_ad                   🔴 creates it on Meta, PAUSED
-activate_ad                 🔴 switches it on — this is the spend
-pause_ad                    the brake
-```
+> get_ads_connection          which ad account, Page and WhatsApp number — or nothing connected
+> get_ad_options              what the account has: pixels, apps, Instagram, instant forms, catalogs, minimum budget
+> list_ads / get_ad           what exists, and its state
+> search_ad_interests         Meta's own targeting interests
+> list_ad_whatsapp_numbers    where a click-to-WhatsApp ad lands
+> create_ad / update_ad       a draft — nothing on Meta, nothing spent
+> check_ad                    what is still missing before it can go to Meta
+> launch_ad                   🔴 creates it on Meta, PAUSED
+> activate_ad                 🔴 switches it on — this is the spend
+> pause_ad                    the brake
 
 **Pick the kind from what the owner wants, not from the menu.**
 
@@ -318,7 +331,7 @@ pause_ad                    the brake
 | Calls | `objective: leads`, `destination: phone_call`, `phoneNumber` |
 | Website sales | `objective: sales`, `websiteUrl`, `pixelId`, `conversionEvent: PURCHASE` |
 | Their products, from a catalog | `objective: sales`, `destination: catalog`, `catalog` |
-| App installs | `objective: app_promotion`, `app` |
+| Getting an app onto phones | `objective: app_promotion`, `app` |
 
 - **Read `get_ad_options` before choosing.** A sales ad without a pixel, or a lead
   ad on a Page that has not accepted Meta's lead ads terms, cannot run. Say so
@@ -331,7 +344,7 @@ pause_ad                    the brake
   then reach every age and gender with no interests. Ask when the business is a
   lender, an employer hiring, or in real estate.
 - **No ad account connected is a browser step.** Connecting Meta Ads needs the
-  owner to sign in: `https://marketing.assistantlabs.io/settings/ads`.
+  owner to sign in, on Marketing's Meta ad account page (`get_assistantlabs_links`).
 - **The strategy carries the budget rules.** Read them before proposing a
   budget, and propose a number inside them.
 - **Three states, and say which one an ad is in.** A draft exists only here. A
@@ -395,16 +408,14 @@ up the brand's way. A **reel** brings its own clips, song, hook and caption
 lines and picks a template. No AI model makes or edits anything here: our
 renderer cuts the owner's own clips and sets the words on them.
 
-```
-list_reel_templates     the starters and the business's own templates
-save_reel_template      make one from a sentence, or change one (id)
-start_reel              save a reel without cutting it
-update_reel             change its words, clips, song, look; clips and lines replace the list
-preview_reel_plan       every shot and caption with its timing, before cutting
-make_reel               cut it: "test" (quick, small) or "final" (full size, into the media library)
-get_reel                read it until the cut is ready
-delete_reel / delete_reel_template
-```
+> list_reel_templates     the starters and the business's own templates
+> save_reel_template      make one from a sentence, or change one (id)
+> start_reel              save a reel without cutting it
+> update_reel             change its words, clips, song, look; clips and lines replace the list
+> preview_reel_plan       every shot and caption with its timing, before cutting
+> make_reel               cut it: "test" (quick, small) or "final" (full size, into the media library)
+> get_reel                read it until the cut is ready
+> delete_reel / delete_reel_template
 
 Turn the owner's sentence into the template's knobs: "like pulse but calm, a
 light closing frame, our gradient on the captions" is base `pulse`,
@@ -479,17 +490,9 @@ Never treat a missing permission as something to get around.
 
 ## Where it lives
 
-`https://marketing.assistantlabs.io` — full table in `opening-the-app`.
-
-| They want to see | Path |
-|---|---|
-| The post you drafted | `/social/posts` |
-| The campaign, to read it or press Launch | `/messaging/<campaignId>` |
-| A template in the editor | `/studio/email-templates/<templateId>` |
-| The brand kit | `/studio/branding` |
-| The automations and what they did | `/social/automations` · `/social/automations/activity` |
-| The ads | `/ads` |
-| Connect a social account | `/settings/channels` |
+Marketing's screens — the posts, a campaign (to read it or press Launch), a
+template in the editor, the brand kit, the automations and what they did, the
+ads, and the social accounts — are all in `get_assistantlabs_links`.
 
 Most tools here return the link to the screen they changed. Hand that over
 rather than building one.

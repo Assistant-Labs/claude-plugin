@@ -116,11 +116,9 @@ The board is the owner's window into an operator that runs while they sleep, and
 by default it is a list. **A list is not a window.** Make it one, during setup or
 the first time they ask a question the board should already answer.
 
-```
-get_board_schema     → what a view may filter, group and show (call this FIRST)
-list_board_views     → what tabs exist already
-save_board_view      → add or edit a tab
-```
+> get_board_schema     → what a view may filter, group and show (call this FIRST)
+> list_board_views     → what tabs exist already
+> save_board_view      → add or edit a tab
 
 Five views ship with the app and cannot be deleted, so the board is never empty.
 What to add on top, in this order:

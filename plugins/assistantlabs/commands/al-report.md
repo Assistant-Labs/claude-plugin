@@ -3,7 +3,7 @@ description: A written report — for you, or for a customer
 argument-hint: "[week|month|<customer name>] "
 ---
 
-Produce a report on `$ARGUMENTS` (default: this week, for the owner). Read
+Produce a report on what they named after the command (default: this week, for the owner). Read
 `reporting-to-the-owner` first.
 
 **A report is a document, not a chat message.** Write the file, hand it over,

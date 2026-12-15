@@ -89,11 +89,9 @@ get two messages, and the business learns nothing about which one worked.
 helps one customer once. A sequence helps every customer who goes quiet from now
 on, and the owner can see it, edit it and switch it off without you.
 
-```
-list_follow_ups                     what already chases people
-draft_follow_up  { name, steps }    saved SWITCHED OFF — sends nothing
-update_follow_up { enabled: true }  🔴 this is what starts it
-```
+> list_follow_ups                     what already chases people
+> draft_follow_up  { name, steps }    saved SWITCHED OFF — sends nothing
+> update_follow_up { enabled: true }  🔴 this is what starts it
 
 **Drafting is 🟢. Switching one on is 🔴** — from that moment the business
 messages real people on a timer with nobody reading each send. The API refuses
@@ -125,7 +123,8 @@ business can see it.
 
 1. **A group is the audience.** `create_group` makes one from a list they give
    you. A Shopify segment or a label becomes a group in the Sales app, where its
-   live count shows before it is added — 🔗 `https://sales.assistantlabs.io/team/source`;
+   live count shows before it is added (Sales' groups page, in
+   `get_assistantlabs_links`);
    with the store connected, every Shopify segment is offered there.
    `get_sales_overview` lists the groups that exist, and which journey each one
    runs. Getting the group right is most of the work; a journey against a
@@ -146,15 +145,33 @@ business can see it.
    template yet, so an abandoned-cart template links the store.
 3. **Attaching the group** (`attach_group_to_journey`) says who the sequence is
    for. It sends nothing and does not switch the journey on — the tool is
-   explicit about that, and a group runs at most one journey. **Nothing in this
-   toolset can turn a journey on**; the owner does that in the Sales app. So
-   never report a campaign as live because you attached a group to it: no
-   message has been scheduled, and saying otherwise is a false statement about
-   their business.
-4. **Temperature** (`get_temperature_settings`) is how hot/warm/cold is scored
+   explicit about that, and a group runs at most one journey. So never report a
+   campaign as live because you attached a group to it: no message has been
+   scheduled, and saying otherwise is a false statement about their business.
+4. **Switching it on is 🔴, and its own step.** `publish_journey` turns a
+   journey on; it needs the "switch a journey on" permission, which the owner
+   ticks separately when connecting (without it, the call says so — the owner
+   reconnects and ticks it, or switches it on in the Sales app). Before it, read
+   the journey back with `get_journey` — every step, word for word, and who
+   enters — and get the owner's yes on exactly that. The server checks every
+   step again and refuses a journey with no steps, free text on WhatsApp, or a
+   template that is missing or not approved; read the refusal back rather than
+   working around it. Going live adds nobody by itself: people enter as its
+   starts happen. People already in an attached group enter only when
+   `run_journey_groups` runs the group — another 🔴, with the group's size said
+   in the yes.
+5. **Switching it off, and cleaning up.** `unpublish_journey` stops new people
+   entering, but **people already in it keep getting their remaining messages**;
+   the answer says how many. `list_journey_participants` shows who is in it,
+   `remove_journey_participant` takes one person out, and `delete_journey`
+   (only once it is switched off) stops everyone still in it and removes it.
+   `duplicate_journey` copies one as a new draft, and `delete_group` removes a
+   group. A change to a live journey's steps reaches the people already in it
+   from their next message — treat an edit to a live journey like a send.
+6. **Temperature** (`get_temperature_settings`) is how hot/warm/cold is scored
    for the whole workspace. Read it before ranking anything by it, and change it
    only when the owner asks — it silently re-sorts every list they look at.
-5. **Watch it** (`get_journey_stats`, `get_journey_audience`) and report what
+7. **Watch it** (`get_journey_stats`, `get_journey_audience`) and report what
    actually happened, per step, not just that it went out.
 
 **Contacts are the substrate for all of it.** Labels and segments are how a

@@ -90,9 +90,28 @@ parts of the inbox the business doesn't use and picks the order it opens in.
   conversation is one paid AI call (GPT-5 mini, a small model), and so is every
   `write_helpdesk_ticket_brief`. Off by default; switch it on only when the
   owner asked for it, in words.
-- **It never sends anything.** The person sends from the ticket.
+- **The brief itself never sends anything.** The person sends from the
+  ticket — or, when they ask you to, `reply_to_helpdesk_ticket` sends it (🔴:
+  read the exact words back first, and set `fromBrief` so the draft is marked
+  sent). It needs the "send messages to your customers" permission; on
+  WhatsApp, Instagram and Messenger it only goes out within 24 hours of the
+  customer's last message, and after that the answer names the approved
+  templates. Sending takes the AI agent off that conversation.
+  `dismiss_helpdesk_ticket_brief` sets a draft aside.
 - **Read `get_helpdesk_settings` section `ticket_view` first** — the write
   replaces the whole document, and the read lists the labels the agent uses.
+
+### Working the ticket queue
+
+`list_helpdesk_tickets` searches by words, assignee (or nobody), priority,
+topic and unread. `create_helpdesk_ticket` opens one with no conversation
+behind it (a phone call, a walk-in). `update_helpdesk_ticket_labels` adds and
+removes labels — a label can start a workflow, so treat it as an action, not a
+tag. `reopen_helpdesk_ticket` brings back a resolved one. The settings that
+decide who gets messaged — opening hours, the marketing guard (no campaigns to
+someone with an open ticket), customer rules, and what may be said about
+orders and invoices — each have their own `set_helpdesk_*` tool; read the
+section with `get_helpdesk_settings` before changing it.
 
 ## Steering the agent on a thread you have a job on
 
@@ -125,13 +144,11 @@ arrives too late to steer the first answer.
 wrong artefact — an agent with a job to finish does not need a cage; one with no
 job needs ten.
 
-```
-1. THE TASK      — what we are doing for this customer, one sentence.
-2. WHERE IT IS   — what is already true, so it can answer "what's happening?"
-3. WHAT WE NEED  — numbered, specific, in their terms. This is the body.
-4. WHEN IT'S DONE— summarise back, confirm, stop. Name who continues.
-5. UNKNOWNS      — one line: what it cannot answer, and who will.
-```
+> 1. THE TASK      — what we are doing for this customer, one sentence.
+> 2. WHERE IT IS   — what is already true, so it can answer "what's happening?"
+> 3. WHAT WE NEED  — numbered, specific, in their terms. This is the body.
+> 4. WHEN IT'S DONE— summarise back, confirm, stop. Name who continues.
+> 5. UNKNOWNS      — one line: what it cannot answer, and who will.
 
 Then one closing guardrail line — *don't promise a timeline, don't commit to
 work, don't ask for anything beyond the list above.* One line, not ten.

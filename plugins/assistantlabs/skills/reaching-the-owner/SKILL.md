@@ -26,9 +26,7 @@ operator that cannot actually send anything.
 
 **1. Create the templates on their account.**
 
-```
-setup_owner_notifications   { languageCode: "he" | "en" }
-```
+> setup_owner_notifications   { languageCode: "he" | "en" }
 
 Submits two templates to the business's own WhatsApp account — one for updates,
 one for approvals. Idempotent: a template that already exists is left alone,
@@ -48,35 +46,29 @@ resolves a decision.
 
 **3. Save it.**
 
-```
-GET  /api/v1/assistants/:id/notifications      → read what is there
-PATCH /api/v1/assistants/:id/notifications     → write it back with `operator`
-```
+> GET  /api/v1/assistants/:id/notifications      → read what is there
+> PATCH /api/v1/assistants/:id/notifications     → write it back with `operator`
 
 The whole `notifications` object is replaced, so **read it first and send the
 existing `rules` back with it**. Overwriting a business's conversation-
 notification rules while setting up a phone number is exactly the kind of
 silent damage that gets noticed a week later.
 
-```json
-{
-  "notifications": {
-    "rules": [ ...whatever was already there, unchanged... ],
-    "operator": {
-      "phoneNumbers": ["+972501234567"],
-      "languageCode": "he",
-      "enabled": true,
-      "name": "Ronit"
-    }
-  }
-}
-```
+> {
+>   "notifications": {
+>     "rules": [ ...whatever was already there, unchanged... ],
+>     "operator": {
+>       "phoneNumbers": ["+972501234567"],
+>       "languageCode": "he",
+>       "enabled": true,
+>       "name": "Ronit"
+>     }
+>   }
+> }
 
 **4. Check the wiring before spending a message on it.**
 
-```
-check_owner_notifications        → { ready, checks: [{ ok, detail, fix }] }
-```
+> check_owner_notifications        → { ready, checks: [{ ok, detail, fix }] }
 
 Read-only — it sends nothing and creates nothing. `ready: true` means a message
 would reach them right now. Anything failing comes with a `fix`; do that first
@@ -84,9 +76,7 @@ rather than sending into a loop that cannot deliver.
 
 **5. Prove it works — send one real message.**
 
-```
-notify_owner { text: "זה אני. מכאן אשלח לך עדכונים ובקשות אישור." }
-```
+> notify_owner { text: "זה אני. מכאן אשלח לך עדכונים ובקשות אישור." }
 
 Then **ask them whether it arrived.** A `delivered` list is our side of the
 story; their phone is the other one, and the whole feature is worthless if it
@@ -114,9 +104,7 @@ So when a decision genuinely belongs to somebody other than the owner:
 
 ## Telling them something
 
-```
-notify_owner { text: "…" }
-```
+> notify_owner { text: "…" }
 
 One way. It tells them; it does not ask them.
 
@@ -132,17 +120,15 @@ One way. It tells them; it does not ask them.
 
 ## Asking them to decide
 
-```
-ask_owner_to_approve {
-  question:    "Reply to Dana about her missing order?"
-  summary:     "I send her one WhatsApp message: <the text>"
-  actionKind:  "send-customer-message"
-  threadId:    "…"
-  message:     "<the complete, final text>"
-  customerName:"Dana Levi"
-  taskId:      "…"
-}
-```
+> ask_owner_to_approve {
+>   question:    "Reply to Dana about her missing order?"
+>   summary:     "I send her one WhatsApp message: <the text>"
+>   actionKind:  "send-customer-message"
+>   threadId:    "…"
+>   message:     "<the complete, final text>"
+>   customerName:"Dana Levi"
+>   taskId:      "…"
+> }
 
 They get a message with **Approve / No** buttons. Tapping Approve **sends the
 message** — the tap is the last step, not a signal for you to do something later.
@@ -166,10 +152,8 @@ the action*. So:
 
 **Getting the answer back:**
 
-```
-list_owner_approvals { status: "live" }     → still outstanding
-list_owner_approvals                        → everything, newest first
-```
+> list_owner_approvals { status: "live" }     → still outstanding
+> list_owner_approvals                        → everything, newest first
 
 **Read `executed`, not `status`.** `approved` means they said yes; `executed`
 means it actually happened. A failed send leaves `executed: false` with the
@@ -178,9 +162,7 @@ mistake this whole design exists to prevent.
 
 **Withdraw a question you no longer need** rather than leaving it to fire later:
 
-```
-POST /api/v1/assistants/:id/operator/approvals/:approvalId/cancel
-```
+> POST /api/v1/assistants/:id/operator/approvals/:approvalId/cancel
 
 A decision that arrives about something already handled makes the operator look
 like it is not paying attention — and approving it could send a message twice.

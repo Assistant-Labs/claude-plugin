@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.26.0 — 2026-12-15
+
+- **Plans and prices, when you ask.** Claude can say what each AssistantLabs
+  plan costs and includes, and how much of this month's free amounts you have
+  left. When a free amount runs out, Claude says what ran out, when it comes
+  back, and where the plans are described, with no offer attached.
+- **Every link comes from AssistantLabs.** The skills name each screen, and a
+  new tool gives its address, so a moved screen is fixed on our side without a
+  new plugin version.
+- **Helpdesk workflows keep their API calls in the app.** Claude builds and
+  changes workflows, and a step that calls another system's API is set up in
+  the app's workflow builder, where its address and key are entered.
+- **The README says what the tools can do**: what sends, publishes, spends,
+  deletes and changes access, and how campaigns handle consent and opt-outs.
+- **Landing pages, CRM, journeys and campaigns** gained full editing, search
+  and switching on and off, through the same tools.
+
 ## 0.25.9 — 2026-11-30
 
 - **The icon is a vector.** The same ring, drawn as SVG, so it stays sharp at

@@ -5,7 +5,7 @@ argument-hint: "[your website address]"
 
 Read `teaching-the-business` first if you have not this session.
 
-`$ARGUMENTS` may already be the address. If not, ask for it in one line and
+The words after the command may already be the website. If not, ask for it in one line and
 nothing else — no form, no second question.
 
 ## What you do

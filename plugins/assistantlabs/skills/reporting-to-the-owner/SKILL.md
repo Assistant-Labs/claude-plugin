@@ -16,23 +16,19 @@ well".
 
 ## The shape
 
-```
-✅ Did:   <what changed, in customer or money terms>
-📍 Where: <which part of the business it touches>
-🙋 Need:  <ONE thing from you — or "nothing">
-🧪 Check: <how you can see it yourself, concretely>
-```
+> ✅ Did:   <what changed, in customer or money terms>
+> 📍 Where: <which part of the business it touches>
+> 🙋 Need:  <ONE thing from you — or "nothing">
+> 🧪 Check: <how you can see it yourself, concretely>
 
 Four lines. Omit any that is empty. They should read all of it in ten seconds
 and know exactly what, if anything, to do.
 
 **When it is about a customer, three lines go above:**
 
-```
-👤 Customer: <name> (<channel>, <how to reach them>)
-🗣️ Said:     <their own last message(s), quoted or closely paraphrased>
-📎 Sent:     <describe any attachment — omit if none>
-```
+> 👤 Customer: <name> (<channel>, <how to reach them>)
+> 🗣️ Said:     <their own last message(s), quoted or closely paraphrased>
+> 📎 Sent:     <describe any attachment — omit if none>
 
 Those come from the **actual conversation**, never from a guess. If you have not
 read it, say "haven't read the thread yet" rather than inventing what they said.

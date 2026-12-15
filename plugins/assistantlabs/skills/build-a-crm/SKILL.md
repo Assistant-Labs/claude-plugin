@@ -161,8 +161,9 @@ unless the owner asked to override that rule.
 
 ## Tools
 
-Structure: `describe_crm_field_types`, `list_record_types`,
+Structure: `describe_crm_field_types`, `list_record_types`, `get_record_type`,
 `create_record_type`, `update_record_type`, `upsert_record_field`,
+`delete_record_type`,
 `get_crm_navbar`, `set_crm_navbar`, `list_design_targets`, `get_page_design`,
 `set_page_design`, `describe_page_blocks`, `set_crm_currency`.
 
@@ -170,13 +171,34 @@ Records: `find_records`, `search_all_records`, `get_record`,
 `get_record_history`, `create_record`, `update_record`, `sync_record`,
 `link_contacts_to_record`, `list_crm_team_members`. `sync_record` updates the
 record another system names by ITS id or a shared field (email, phone, order
-id): `values` replace, `defaults` only fill empty fields.
+id): `values` replace, `defaults` only fill empty fields. `find_records` filters
+by field, by date range (`dateRanges`, `createdAfter`, `updatedAfter`) and
+pages; `search_all_records` searches every kind at once, or one with `typeId`.
+`delete_record` removes one record, its files and its history.
 
-Tasks: `list_crm_tasks`, `create_crm_task`, `update_crm_task`.
+Companies and the people at them: `list_crm_companies` (by relationship,
+paged), `get_crm_company`, `upsert_crm_company`, `set_crm_company_relationship`,
+`delete_crm_company` (its people stay), `list_crm_contacts` (with `search` by
+name, title, email or phone, paged), `get_crm_contact`, `upsert_crm_contact`,
+`set_crm_contact_customer`, `delete_crm_contact`. Moving a company's
+relationship runs the company automations set on that move, and those can
+message people.
+
+Timeline: `list_crm_activities`, `get_crm_activity`, `add_crm_activity` (a call,
+email, WhatsApp, LinkedIn message or note, with its outcome), and
+`delete_crm_activity`. Meetings: `list_crm_meetings`, `get_crm_meeting`,
+`add_crm_meeting`, `update_crm_meeting`, `delete_crm_meeting`. Both are notes on
+the company or person: nothing is sent.
+
+Tasks: `list_crm_tasks`, `get_crm_task`, `create_crm_task`, `update_crm_task`,
+`delete_crm_task`.
 
 Automations: `list_crm_automations`, `create_crm_automation`,
 `update_crm_automation`, `test_crm_automation`, `set_crm_automation_enabled`,
-`list_crm_automation_runs`. A `notify` step with `slack: true` also posts
+`list_crm_automation_runs`, `cancel_crm_automation_run`, `get_crm_automation`,
+`delete_crm_automation`. Runs already waiting between steps keep going after
+their automation is switched off or deleted — stop them with
+`cancel_crm_automation_run` first. A `notify` step with `slack: true` also posts
 to the team's Slack — the owner connects the channel in CRM Settings →
 Connections. A WhatsApp step with `languageCode: "{{language}}"` sends each
 person the template version in the language on their record; an email step's
@@ -186,12 +208,17 @@ once per record in that period. An empty field can fall back:
 `{{first_name|there}}`.
 
 Numbers: `list_crm_report_sources`, `run_crm_report`, `list_crm_dashboards`,
-`save_crm_dashboard`. A manager's dashboard is usually: new leads this month,
+`save_crm_dashboard`, `remove_crm_dashboard_widget`, `delete_crm_dashboard`,
+chart events (`list_crm_chart_events`, `save_crm_chart_event`,
+`delete_crm_chart_event`), and funnels (`list_crm_funnels`, `get_crm_funnel`,
+`run_crm_funnel_report`, `list_crm_funnel_people`, `create_crm_funnel`,
+`update_crm_funnel`, `delete_crm_funnel`). A manager's dashboard is usually: new leads this month,
 leads by source, conversion by source (measure `percent`), the pipeline as a
 funnel, income by month, revenue per rep, inventory by status, open tasks per
 person.
 
-Roles: `get_crm_roles`, `save_crm_role`, `assign_crm_role`. Typical roles:
+Roles: `get_crm_roles`, `save_crm_role`, `assign_crm_role`, `delete_crm_role`
+(whoever had it keeps full member access). Typical roles:
 sales (writes leads and deals, reads inventory, never sees purchase cost),
 inventory (writes units and deliveries), finance (payments and contracts),
 view only (`defaultAccess: read`). Admins bypass roles; a member with no role
@@ -200,19 +227,27 @@ put in it.
 
 Data in and out: `suggest_crm_import_mapping`, `import_crm_records` (always a
 dry run first — read every row's result, fix, then run with dryRun false),
-`export_crm_records`, `attach_crm_file`, `get_crm_file_link`. Import the types
+`export_crm_records`, `attach_crm_file`, `list_crm_files`, `get_crm_file_link`,
+`delete_crm_file`. Import the types
 others link to first, exactly as when building them (clinics before units,
 units before contracts), so link columns resolve by title.
 
 Other systems — "send it to our accounting / Make / Zapier": the owner adds the
 address in the CRM's Settings → Webhooks (`/settings/webhooks`). From here,
 `list_crm_webhooks` reads them and `test_crm_webhook` sends a test. Webhooks
-are saved off and switch on after a successful test.
+are saved off; `set_crm_webhook_enabled` switches one on only after a test
+reached the address, and switches it off. `delete_crm_webhook` removes one.
 The other way in — "our billing system should update the plan field":
 `list_crm_inbound_webhooks`, `create_crm_inbound_webhook`,
-`update_crm_inbound_webhook`. It returns a URL (with its token, shown once)
+`update_crm_inbound_webhook`, `delete_crm_inbound_webhook`. It returns a URL (with its token, shown once)
 that the other system POSTs plain JSON to; the body key named by `matchField`
 finds the record and the rest is written, running automations.
 
 Changing structure, roles, dashboards and automations needs the connection of a
 workspace ADMIN; a member's connection is refused with a sentence saying so.
+
+**Every delete is 🔴 and cannot be undone.** Read back exactly what goes — the
+record's title, the company's name, how many records a kind holds — and get the
+owner's yes on that. `delete_record_type` deletes every record of the kind and
+takes that count as `expectedRecordCount`: a different count refuses it, and
+those records' files and `record.deleted` webhooks are skipped, so say so.

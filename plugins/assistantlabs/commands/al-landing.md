@@ -5,7 +5,7 @@ argument-hint: "[what the page is for]"
 
 Read `build-a-landing-page` first if you have not this session.
 
-`$ARGUMENTS` may already say what the page is for. If it says nothing, ask in
+The words after the command may already say what the page is for. If it says nothing, ask in
 one line what the page is for — nothing else yet.
 
 ## What you do

@@ -139,7 +139,7 @@ They read this on a phone. Naming someone they should ring and then making them
 go and find the number has done half the job and left the expensive half undone.
 
 **Link everything to where they would act on it** — a customer's name to a
-`tel:` and a `wa.me/` link and their record, a job to the booking, a task to the
+`tel:` and a WhatsApp link and their record, a job to the booking, a task to the
 board, an invoice to the invoice. Use small icon chips on one line, not labelled
 buttons, or a narrow column wraps and pushes rows off the page.
 

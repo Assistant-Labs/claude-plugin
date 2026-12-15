@@ -95,25 +95,23 @@ the task as well, so the decision has a home on the board either way.
 
 **Owner away and not reachable** — a task, and its `body` IS the artefact:
 
-```
-create_task
-  title:       "Approve: reply to Dana about the missing order"
-  provenance:  "customer-reported"
-  category:    "support"
-  status:      "blocked-on-a-human"
-  priority:    "P1"
-  urgency:     "now"
-  customerName:"Dana Levi"
-  body:        |
-    Dana asked twice where order #1043 is. It shipped Tuesday,
-    tracking says delivered to the wrong street number.
-
-    APPROVE = I send her exactly this, on WhatsApp:
-    ---
-    <the complete message, word for word, in the business's language>
-    ---
-    If you'd rather offer a replacement instead, say so and I'll redo it.
-```
+> create_task
+>   title:       "Approve: reply to Dana about the missing order"
+>   provenance:  "customer-reported"
+>   category:    "support"
+>   status:      "blocked-on-a-human"
+>   priority:    "P1"
+>   urgency:     "now"
+>   customerName:"Dana Levi"
+>   body:        |
+>     Dana asked twice where order #1043 is. It shipped Tuesday,
+>     tracking says delivered to the wrong street number.
+>
+>     APPROVE = I send her exactly this, on WhatsApp:
+>     ---
+>     <the complete message, word for word, in the business's language>
+>     ---
+>     If you'd rather offer a replacement instead, say so and I'll redo it.
 
 The rules that make this work:
 

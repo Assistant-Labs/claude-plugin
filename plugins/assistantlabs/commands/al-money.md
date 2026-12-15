@@ -3,7 +3,7 @@ description: Where the money is — owed, at risk, and coming in
 argument-hint: "[this month|last month|<question>]"
 ---
 
-Answer the money question in `$ARGUMENTS`, or run the standing check if there is
+Answer the money question asked after the command, or run the standing check if there is
 none. Read `money-and-billing` first.
 
 Read the books with the Finance tools — `get_money_brief`,

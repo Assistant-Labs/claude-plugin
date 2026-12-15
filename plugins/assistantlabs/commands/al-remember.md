@@ -3,7 +3,7 @@ description: Teach Assistant Labs something about your business
 argument-hint: "<the fact, rule or decision>"
 ---
 
-The owner said: `$ARGUMENTS`
+The owner said something to remember, in the words after the command.
 
 Write it into the business memory now, in this turn. Read `business-memory`
 first if you have not this session.

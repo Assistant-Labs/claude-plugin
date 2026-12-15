@@ -3,7 +3,7 @@ description: The brief — what's happening in the business right now
 argument-hint: "[morning|midday|evening]"
 ---
 
-Brief the owner. If `$ARGUMENTS` names a slot use it; otherwise pick from the
+Brief the owner. If the words after the command name a slot, use it; otherwise pick from the
 local time. Read the `daily-operations` and `reporting-to-the-owner` skills.
 
 Gather first, write second. Never narrate the gathering.

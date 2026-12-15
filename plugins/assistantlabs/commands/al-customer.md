@@ -3,7 +3,7 @@ description: Everything about one customer, and what to do next
 argument-hint: "<name, phone or email>"
 ---
 
-Build the full picture of `$ARGUMENTS`. Read `customer-conversations` first.
+Build the full picture of the customer named after the command. Read `customer-conversations` first.
 
 **Before analysing, ask the owner one question: did anything happen with them
 outside the chat — a call, a meeting, a message from your own phone?** Ask it

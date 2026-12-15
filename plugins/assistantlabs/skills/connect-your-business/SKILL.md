@@ -18,12 +18,8 @@ stored in a file.**
 
 ## One connector, five products
 
-There is **one address**, and it carries everything the credential is allowed to
-reach:
-
-```
-https://mcp.assistantlabs.io/mcp
-```
+There is **one connector address** (in `get_assistantlabs_links`), and it
+carries everything the credential is allowed to reach:
 
 | What it reaches | Needs |
 |---|---|
@@ -38,9 +34,8 @@ Somebody who ticks only customer replies gets those tools and nothing else — n
 a hidden CRM tool that would fail on use, and not the context cost of carrying
 it.
 
-The per-product addresses (`/tasks/mcp`, `/sales/mcp`, `/crm/mcp`,
-`/marketing/mcp`) still work for anyone already connected to one. **Never hand
-one to somebody new** — five connectors, five sign-ins and five consent screens
+The older per-product connectors (tasks, sales, CRM, marketing) still work for
+anyone already connected to one. **Never hand one to somebody new** — five connectors, five sign-ins and five consent screens
 before anything works is the tax this replaced.
 
 ## Connecting
@@ -65,14 +60,14 @@ and sent straight back. Claude Code hides a plugin connection that has the same
 address as a claude.ai connector, so nobody there sees the tools twice.
 
 **When the sign-in cannot open** (no sign-in tool, no Connect button), the
-connector still works: **claude.ai/customize/connectors** → **+** → **Add
-custom connector**, paste `https://mcp.assistantlabs.io/mcp`, and click
-**Add**.
+connector still works: Claude's **Connectors** page → **+** → **Add custom
+connector**, paste the connector address, and click **Add**. Both are in
+`get_assistantlabs_links`.
 
 **The one exception:** Claude Code signed in with an API key instead of a
 claude.ai account does not load claude.ai connectors. Only then, and only if
 they say so: point them to Claude Code's own instructions for adding a remote
-MCP server, with the address `https://mcp.assistantlabs.io/mcp`, then
+MCP server, with the connector address from `get_assistantlabs_links`, then
 **/mcp** → **assistantlabs** → sign in.
 
 An API key still works and is fully supported (some connector UIs need one) —
@@ -122,14 +117,12 @@ the right one.
 A connector showing "connected" proves an OAuth handshake, not a working
 capability.
 
-```
-list_assistants        → the business's agent is named and reachable
-list_channels          → which channels are live (WhatsApp, email, web…)
-list_tasks             → the board answers
-conversation_stats     → real numbers came back
-list_crm_companies     → the system of record answers
-get_marketing_overview → the social accounts a post can go to
-```
+> list_assistants        → the business's agent is named and reachable
+> list_channels          → which channels are live (WhatsApp, email, web…)
+> list_tasks             → the board answers
+> conversation_stats     → real numbers came back
+> list_crm_companies     → the system of record answers
+> get_marketing_overview → the social accounts a post can go to
 
 **If a call fails, read what it says.** The connectors translate a permission
 error into a sentence naming the missing permission and where to add it — that
@@ -143,12 +136,12 @@ project is about, once, and write it into the `stack` memory page.
 
 A WordPress site connects from its own admin, not from here:
 
-1. In WordPress admin: **Plugins → Add New**, search **AssistantLabs**,
-   install and activate.
+1. In WordPress admin: **Plugins → Add New**, search **AssistantLabs**, add
+   it and activate it.
 2. Open the **AssistantLabs** menu → **Connect**, and sign in. The site joins
    the **workspace**, and the owner picks which agent speaks for it — an
    existing one, or a new one built from the site.
-3. A shop also installs **AssistantLabs for WooCommerce** — products, prices,
+3. A shop also adds **AssistantLabs for WooCommerce** — products, prices,
    stock, coupons and the store summary need it.
 
 `list_wordpress_sites` shows every site in the workspace and the agent that

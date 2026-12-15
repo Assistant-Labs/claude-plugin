@@ -25,12 +25,10 @@ nowhere to write until an agent exists** — on a true first run, create the age
 first — and if the business later adds a second agent, its memory starts empty
 rather than inheriting what the first one learned.
 
-```
-list_business_memory                    → what is known, and how full each page is
-read_business_memory  { key }           → the whole page
-write_business_memory { key, content }  → REPLACES that page
-start_business_memory                   → creates the empty starter pages (setup, once)
-```
+> list_business_memory                    → what is known, and how full each page is
+> read_business_memory  { key }           → the whole page
+> write_business_memory { key, content }  → REPLACES that page
+> start_business_memory                   → creates the empty starter pages (setup, once)
 
 They are plain markdown and the owner can read and edit every one. **Nothing in
 here is written for a machine.**
@@ -124,16 +122,14 @@ person, because it is what stops every question going to the owner.
 
 Write it as people, not as an org chart:
 
-```markdown
-**Dana** — invoices, chasing payment, anything about money.
-Decides: refunds up to ₪500 on her own. Above that, asks Ronit.
-dana@… · answers fastest on WhatsApp, not email.
-
-**Yossi** — deliveries and stock. Knows what is actually on the shelf.
-Not in on Fridays.
-
-**Ronit (owner)** — everything else, and the final word on price and staff.
-```
+> **Dana** — invoices, chasing payment, anything about money.
+> Decides: refunds up to ₪500 on her own. Above that, asks Ronit.
+> dana@… · answers fastest on WhatsApp, not email.
+>
+> **Yossi** — deliveries and stock. Knows what is actually on the shelf.
+> Not in on Fridays.
+>
+> **Ronit (owner)** — everything else, and the final word on price and staff.
 
 - **In the owner's words, not a job title we picked.** "Dana does the invoices
   and chases payment" is useful; "Finance Manager" is not, and is often wrong —

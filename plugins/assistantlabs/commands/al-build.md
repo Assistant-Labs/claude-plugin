@@ -3,7 +3,7 @@ description: Build something the suite doesn't do yet
 argument-hint: "<what it should do>"
 ---
 
-The owner wants: `$ARGUMENTS`. Read `build-a-custom-app` first.
+The owner wants what they wrote after the command. Read `build-a-custom-app` first.
 
 **Do not start building.** Answer three questions, out loud, in order:
 
