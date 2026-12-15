@@ -100,8 +100,8 @@ title.
 
 ## 4. Publish — only on their yes
 
-`publish_landing_page` puts the page on its public address,
-AssistantLabs' pages address (`get_landing_page_links` gives it), under the business's name. It is 🔴 in
+`publish_landing_page` puts the page on its public address
+(`get_landing_page_links` gives it), under the business's name. It is 🔴 in
 `autonomy-and-approvals`:
 
 - **Only on the owner's yes to this page, in this conversation, after they

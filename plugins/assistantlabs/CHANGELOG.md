@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.26.1 — 2026-12-15
+
+- **Limits link the plans page, never a checkout.** When the workspace has as
+  many agents as its plan includes, or Claude is not on its plan, Claude says
+  so and links the page that describes the plans.
+- **Workflow API calls stay editable around them.** The steps that run when a
+  saved API call fails can change here; the call itself is still set up in the
+  app.
+- **The nightly training routine** gets its prompt clean, and a dead link to
+  the email guides is gone.
+
 ## 0.26.0 — 2026-12-15
 
 - **Plans and prices, when you ask.** Claude can say what each AssistantLabs

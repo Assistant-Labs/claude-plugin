@@ -39,7 +39,8 @@ routine with:
   without naming a connector gets EVERY connector on the account — mail,
   calendar, drive — and this one reads messages written by strangers. If that
   happened, clear the routine's connectors before anything else.
-- **prompt:** the block under _The nightly prompt_ below, verbatim.
+- **prompt:** the quoted block under _The nightly prompt_ below, verbatim,
+  without the quote marks (">") at the start of its lines.
 
 Updating an existing one instead of creating a second keeps this command safe
 to run again, and running it again is how an owner picks up a newer prompt.
