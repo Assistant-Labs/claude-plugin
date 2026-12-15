@@ -3,27 +3,26 @@ Assistant Labs Plugin License
 Copyright (c) 2026 Assistant Labs. All rights reserved.
 
 This repository contains the Assistant Labs plugin for Claude (the "Plugin"),
-including its commands, skills, agents, hooks, scripts, prompts and
-documentation. The Plugin is proprietary software. Its source is published so
-that you can see exactly what it does before you install it. Publishing it
+including its commands, skills, agents, prompts and documentation. The Plugin is proprietary software. Its source is published so
+that you can see exactly what it does before you add it. Publishing it
 grants no rights beyond the ones written below.
 
 1. WHAT YOU MAY DO
 
-   (a) Install the Plugin, including through Claude Code, Claude Cowork, the
+   (a) Add the Plugin to Claude, including through Claude Code, Claude Cowork, the
        Claude plugin directory, or any plugin marketplace that points to this
        repository, and use it with the Assistant Labs service to run your own
        business.
-   (b) Read the source to decide whether to install it and to understand what
+   (b) Read the source to decide whether to add it and to understand what
        it does.
-   (c) Change the settings the Plugin exposes, and change your own installed
+   (c) Change the settings the Plugin exposes, and change your own
        copy for your own internal use with the Assistant Labs service, as long
        as you do not share or distribute the changed copy.
 
 2. WHAT YOU MAY NOT DO without prior written permission from Assistant Labs
 
    (a) Copy, reproduce, translate or adapt the Plugin or any part of it,
-       including the text of any command, skill, agent, hook or prompt, into
+       including the text of any command, skill, agent or prompt, into
        any other plugin, product, service, prompt library, template or
        publication.
    (b) Create, publish or distribute derivative works of the Plugin.
@@ -43,7 +42,7 @@ grants no rights beyond the ones written below.
    marketplaces, may reproduce, host, cache, index, review, test, scan and
    distribute unmodified copies of the Plugin, and display its name,
    description and documentation, so that it can be listed and users can
-   install it.
+   add it.
 
 4. TRADEMARKS
 

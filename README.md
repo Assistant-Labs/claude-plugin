@@ -5,8 +5,11 @@ customers on WhatsApp, Instagram, Messenger, email and website chat, and keeps
 the rest of the business moving: your helpdesk, CRM, leads, appointment
 bookings, tasks, social media posts, Meta ads, and WhatsApp and email campaigns.
 
-**You stay in charge.** Anything that reaches a customer, goes public or spends
-money waits for your approval, which you can give with one tap on WhatsApp.
+**You set what runs on its own.** Claude asks you before anything it sends,
+publishes or spends, and you can answer with one tap on WhatsApp. What you
+switch on yourself then runs without asking each time: your AI agent answering
+customers by the rules you give it, follow-ups, journeys, scheduled posts and
+campaigns, and Instagram automations.
 
 Use it for WhatsApp Business automation, customer support, lead follow-up,
 booking appointments, and recovering abandoned carts, all from one place.

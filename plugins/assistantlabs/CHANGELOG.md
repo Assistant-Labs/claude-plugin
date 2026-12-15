@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.26.3 — 2026-12-15
+
+- **Says plainly what runs without asking.** Claude asks before it sends,
+  publishes or spends; the AI agent, journeys, follow-ups, scheduled posts and
+  campaigns, and Instagram automations the owner switches on run by
+  themselves.
+- **The welcome, help and nightly training commands, README and license** are
+  back to their 0.26.1 text.
+
 ## 0.26.2 — 2026-12-15
 
 - **The welcome, help and nightly training commands, the README and the
